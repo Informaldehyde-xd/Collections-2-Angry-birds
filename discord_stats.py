@@ -61,21 +61,29 @@ plt.savefig("chart.png", dpi=150, facecolor="#2b2d31")
 
 # Post embed + image to Discord using multipart/form-data
 import requests
-summary = "\n".join(f"**{n}** — `{c:,}`" for c, n in rows[:10])
+
+summary = "\n".join(f"**{n}** — `{c:,}`" for c, n in rows[:10]) or "No release downloads yet."
+summary = summary[:4000]  # Discord embed description max is 4096 chars
+
 payload = {
     "embeds": [{
-        "title": f"GitHub Downloads — {grand_total:,} total",
-        "description": summary or "No release downloads yet.",
+        "title": f"GitHub Downloads — {grand_total:,} total"[:256],
+        "description": summary,
         "color": 5793266,
         "image": {"url": "attachment://chart.png"},
-        "footer": {"text": f"Updated automatically for {USER}"}
+        "footer": {"text": f"Updated automatically for {USER}"[:2048]}
     }]
 }
+
+webhook_url = WEBHOOK_URL.strip()
 with open("chart.png", "rb") as f:
     resp = requests.post(
-        WEBHOOK_URL,
+        webhook_url,
         data={"payload_json": json.dumps(payload)},
         files={"file": ("chart.png", f, "image/png")},
         timeout=20
     )
+
+if not resp.ok:
+    print("Discord error response:", resp.status_code, resp.text)
 resp.raise_for_status()
