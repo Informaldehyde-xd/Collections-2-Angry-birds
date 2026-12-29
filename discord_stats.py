@@ -1,5 +1,6 @@
 import os, json, urllib.request
 import matplotlib.pyplot as plt
+import requests
 
 USER = "Informaldehyde-xd"
 WEBHOOK_URL = os.environ["DISCORD_WEBHOOK_URL"]
@@ -37,32 +38,48 @@ for repo in repos:
         grand_total += total
 
 rows.sort(reverse=True)
-top = rows[:12]  # Keep chart readable
+top = rows[:15]  # Top 15 repos only
 
-# Generate dark-mode PNG chart
-fig, ax = plt.subplots(figsize=(8, 4.5), facecolor="#2b2d31")
+# Generate larger dark-mode PNG chart
+fig, ax = plt.subplots(figsize=(13, 9), facecolor="#2b2d31")
 ax.set_facecolor("#2b2d31")
+
 names = [n for _, n in reversed(top)]
 counts = [c for c, _ in reversed(top)]
-bars = ax.barh(names, counts, color="#5865F2")
+bars = ax.barh(names, counts, color="#5865F2", height=0.68)
+
+max_count = max(counts) if counts else 1
+ax.set_xlim(0, max_count * 1.18)
 
 for bar, c in zip(bars, counts):
-    ax.text(bar.get_width() + max(counts) * 0.015, bar.get_y() + bar.get_height()/2,
-            f"{c:,}", va="center", color="#ffffff", fontsize=9, fontweight="bold")
+    ax.text(
+        bar.get_width() + max_count * 0.015,
+        bar.get_y() + bar.get_height() / 2,
+        f"{c:,}",
+        va="center",
+        color="#ffffff",
+        fontsize=11,
+        fontweight="bold",
+    )
 
-ax.set_title(f"{USER} — Total Release Downloads: {grand_total:,}", color="#ffffff", fontsize=12, fontweight="bold", pad=12)
-ax.tick_params(colors="#dbdee1", labelsize=9)
+ax.set_title(
+    f"{USER} — Total Release Downloads: {grand_total:,} (Top {len(top)})",
+    color="#ffffff",
+    fontsize=15,
+    fontweight="bold",
+    pad=16,
+)
+ax.tick_params(colors="#dbdee1", labelsize=11)
 for spine in ["top", "right", "bottom"]:
     ax.spines[spine].set_visible(False)
 ax.spines["left"].set_color("#4e5058")
 ax.xaxis.set_visible(False)
+
 plt.tight_layout()
-plt.savefig("chart.png", dpi=150, facecolor="#2b2d31")
+plt.savefig("chart.png", dpi=200, facecolor="#2b2d31", bbox_inches="tight", pad_inches=0.35)
 
 # Post embed + image to Discord using multipart/form-data
-import requests
-
-summary = "\n".join(f"**{n}** — `{c:,}`" for c, n in rows[:10]) or "No release downloads yet."
+summary = "\n".join(f"**{n}** — `{c:,}`" for c, n in top) or "No release downloads yet."
 summary = summary[:4000]  # Discord embed description max is 4096 chars
 
 payload = {
@@ -71,7 +88,7 @@ payload = {
         "description": summary,
         "color": 5793266,
         "image": {"url": "attachment://chart.png"},
-        "footer": {"text": f"Updated automatically for {USER}"[:2048]}
+        "footer": {"text": f"Top {len(top)} repos • Updated automatically for {USER}"[:2048]}
     }]
 }
 
