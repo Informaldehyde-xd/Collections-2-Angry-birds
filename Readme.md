@@ -26,7 +26,7 @@ Thanks,
 
 ## 2. Angry Birds Original 1.6.7
 
-![agc](preview/Agc.jpg)
+![agc](preview/Ago.jpg)
 -------------
 
 ## 3. Angry Birds Space
