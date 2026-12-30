@@ -38,7 +38,7 @@ for repo in repos:
         grand_total += total
 
 rows.sort(reverse=True)
-top = rows[:15]  # Top 15 repos only
+top = rows[:20]  # Top 15 repos only
 
 # Generate larger dark-mode PNG chart
 fig, ax = plt.subplots(figsize=(13, 9), facecolor="#2b2d31")
