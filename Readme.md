@@ -20,40 +20,40 @@ Thanks,
 ### Gallery 
 
 ## 1. Angry Birds Classic
-[download](https://github.com/Informaldehyde-xd/Collections-2-Angry-birds.git/release/Abclassic)
+
 ![agc](preview/Agc.jpg)
 -------------
 
 ## 2. Angry Birds Original 1.6.7
-[download](https://github.com/Informaldehyde-xd/Collections-2-Angry-birds.git/release/Abclassic)
+
 ![agc](preview/Agc.jpg)
 -------------
 
 ## 3. Angry Birds Space
-[download](https://github.com/Informaldehyde-xd/Collections-2-Angry-birds.git/release/Abspace)
+
 ![ags](preview/Ags.jpg)
 -------------
 
 ## 4. Angry Birds Rio
-[download](https://github.com/Informaldehyde-xd/Collections-2-Angry-birds.git/release/Abrio)
+
 ![ags](preview/Agr.jpg)
 -------------
 
 ## 5. Angry Birds Stella
-[download](https://github.com/Informaldehyde-xd/Collections-2-Angry-birds.git/release/Abstella)
+
 ![ags](preview/Agst.jpg)
 -------------
 ## 6. Angry Birds Seasons
-[download](https://github.com/Informaldehyde-xd/Collections-2-Angry-birds.git/release/Abseasons)
+
 ![agss](preview/Agss.jpg)
 -------------
 
 ## 7. Angry Birds Star Wars 
-[download](https://github.com/Informaldehyde-xd/Collections-2-Angry-birds.git/release/Abstarwars)
+
 ![agsw](preview/Agsw.jpg)
 -------------
 
 ## 8. Angry Birds Star Wars 2
-[download](https://github.com/Informaldehyde-xd/Collections-2-Angry-birds.git/release/Abstarwars2)
+
 ![ags](preview/Agsw2.jpg)
 -------------
